@@ -39,6 +39,8 @@ do
 done
 ```
 ```r
+install.packages(c("rehh", "data.table", "R.utils", "dplyr", "ggplot2"))
+
 library(rehh)
 library(dplyr)
 library(ggplot2)
