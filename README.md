@@ -147,7 +147,8 @@ xpehh_br_vs_fo2 <- xpehh_br_vs_fo[,c(1,2,7,8)]
 manhattanplot(xpehh_br_vs_fo2, 
               pval =F, #or TRUE if you want to consider the p-values
               threshold = c(3, -3), 
-              ignore_sign = T)```
+              ignore_sign = T)
+```
 
 ### Let's get the pvalues using the qvalue package
 ```r
