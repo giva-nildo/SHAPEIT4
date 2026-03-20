@@ -136,13 +136,18 @@ chr_col <- if ("CHR" %in% names(xpehh_br_vs_fo)) {
 ```
 ### Manhattan plot  
 First, the distribution of XP-EHH values:  
-```distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, xlab = "XPEHH")```
+```r
+distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, xlab = "XPEHH")
+```
 Q-Q plot:  
-```distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, 
+```r
+distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, 
             xlab = "XPEHH", 
-            qqplot = TRUE)```
+            qqplot = TRUE)
+```
 Plotting the Manhattan considering the XP-EHH values
-```#Filtering to plot the manhattan
+```r
+#Filtering to plot the manhattan
 xpehh_br_vs_fo2 <- xpehh_br_vs_fo[,c(1,2,7,8)]
 manhattanplot(xpehh_br_vs_fo2, 
               pval =F, #or TRUE if you want to consider the p-values
