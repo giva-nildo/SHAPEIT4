@@ -133,13 +133,53 @@ chr_col <- if ("CHR" %in% names(xpehh_br_vs_fo)) {
 } else {
   stop("Não encontrei a coluna de cromossomo.")
 }
+```
+### Manhattan plot  
+First, the distribution of XP-EHH values:  
+```distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, xlab = "XPEHH")```
+Q-Q plot:  
+```distribplot(xpehh_br_vs_fo$XPEHH_Brazilian_Foreign, 
+            xlab = "XPEHH", 
+            qqplot = TRUE)```
+Plotting the Manhattan considering the XP-EHH values
+```#Filtering to plot the manhattan
+xpehh_br_vs_fo2 <- xpehh_br_vs_fo[,c(1,2,7,8)]
+manhattanplot(xpehh_br_vs_fo2, 
+              pval =F, #or TRUE if you want to consider the p-values
+              threshold = c(3, -3), 
+              ignore_sign = T)```
 
-ggplot(xpehh_br_vs_fo, aes_string(x = pos_col, y = score_col)) +
+### Let's get the pvalues using the qvalue package
+```r
+library("devtools")
+install_github("jdstorey/qvalue")
+
+library(qvalue)
+library(dplyr)
+
+xpehh_res <- xpehh_br_vs_fo %>%
+  mutate(
+    z = .data[["XPEHH_Brazilian_Foreign"]],
+    p_raw = 2 * pnorm(-abs(z)),
+    log10p = -log10(p_raw)
+  )
+
+qobj <- qvalue(p = xpehh_res$p_raw)
+
+xpehh_res <- xpehh_res %>%
+  mutate(
+    qvalue = qobj$qvalues,
+    significant_p01 = p_raw < 0.01,
+    significant_fdr01 = qvalue < 0.01
+  )
+
+
+ggplot(xpehh_res, aes_string(x = 'POSITION', y = 'log10p')) +
   geom_point(size = 0.7) +
-  facet_wrap(as.formula(paste("~", chr_col)), scales = "free_x") +
+  facet_wrap(as.formula(paste("~", "CHR")), scales = "free_x") +
   theme_bw()
 
-ggsave("XP_EHH_Brazilian_vs_Foreign.png", width = 12, height = 6, dpi = 300)
+test <- xpehh_res[,c(1,2,11,12)]
+manhattanplot(test, pval =F, threshold = 3, ignore_sign = T)
 ```
-
 
